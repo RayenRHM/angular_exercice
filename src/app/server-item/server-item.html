@@ -1,0 +1,17 @@
+<article class="alert" [ngClass]="server().online ? 'alert-success' : 'alert-danger'">
+  <div class="server-info">
+    <h2>{{ server().name }}</h2>
+    @if (server().online) {
+      <span class="status">Online</span>
+    } @else {
+      <span class="status">Offline</span>
+    }
+  </div>
+
+  <div class="actions">
+    <button class="button button-light" type="button" (click)="toggle.emit()">
+      @if (server().online) { Stop } @else { Start }
+    </button>
+    <button class="button button-danger" type="button" (click)="remove.emit()">Delete</button>
+  </div>
+</article>

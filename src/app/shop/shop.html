@@ -1,0 +1,30 @@
+<section>
+  <div class="heading-row">
+    <p class="eyebrow">EXERCISE 2</p>
+    <h1>Mini Shop</h1>
+    <p class="subtitle">Browse the products and add them to your cart.</p>
+  </div>
+
+  <div class="shop-layout">
+    <div class="products-grid">
+      @for (product of products(); track product.name) {
+        <app-product-card [product]="product" (addToCart)="onAddToCart($event)" />
+      }
+    </div>
+
+    <aside class="cart-panel">
+      <div class="cart-heading">
+        <h2>Cart ({{ cart().length }})</h2>
+        <button class="clear-button" type="button" (click)="cart.set([])" [disabled]="cart().length === 0">Clear cart</button>
+      </div>
+      <ul>
+        @for (product of cart(); track $index) {
+          <li>{{ product.name }} – {{ product.price }} DT</li>
+        } @empty {
+          <li class="empty-cart">Your cart is empty.</li>
+        }
+      </ul>
+      <p class="total">Total: {{ total() }} DT</p>
+    </aside>
+  </div>
+</section>

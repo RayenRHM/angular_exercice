@@ -1,0 +1,22 @@
+<article class="product-card">
+  <div class="product-top">
+    <div>
+      <h2>{{ product().name }}</h2>
+      <p class="price" [ngStyle]="{ color: product().price > 100 ? 'red' : 'black' }">
+        {{ product().price }} DT
+      </p>
+    </div>
+    @switch (product().category) {
+      @case ('tech') { <span class="badge badge-info">Tech</span> }
+      @case ('book') { <span class="badge badge-warning">Book</span> }
+      @default { <span class="badge badge-secondary">Clothes</span> }
+    }
+  </div>
+
+  <p class="stock">Stock: {{ product().stock }}</p>
+  @if (product().stock > 0) {
+    <button class="button" type="button" (click)="addToCart.emit(product())">Add to cart</button>
+  } @else {
+    <p class="out-of-stock">Out of stock</p>
+  }
+</article>

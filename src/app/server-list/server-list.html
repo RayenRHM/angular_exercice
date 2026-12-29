@@ -1,0 +1,29 @@
+<section>
+  <div class="heading-row">
+    <div>
+      <p class="eyebrow">EXERCISE 1</p>
+      <h1>My servers ({{ servers().length }})</h1>
+      <p class="subtitle">{{ onlineCount() }} online</p>
+    </div>
+  </div>
+
+  <form class="add-form" (ngSubmit)="addServer()">
+    <label for="server-name">Server name</label>
+    <div class="form-row">
+      <input id="server-name" name="serverName" [ngModel]="newServerName()" (ngModelChange)="newServerName.set($event)" placeholder="For example, API Server">
+      <button class="button button-primary" type="submit" [disabled]="!newServerName().trim()">Add server</button>
+    </div>
+  </form>
+
+  <div class="server-list">
+    @for (server of servers(); track $index) {
+      <app-server-item
+        [server]="server"
+        (toggle)="onToggle($index)"
+        (remove)="onRemove($index)"
+      />
+    } @empty {
+      <p class="empty-state">No servers yet.</p>
+    }
+  </div>
+</section>

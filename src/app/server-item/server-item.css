@@ -1,0 +1,56 @@
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid;
+  border-radius: 9px;
+}
+
+.alert-success {
+  border-color: #8ad2a2;
+  background: #e8f8ed;
+}
+
+.alert-danger {
+  border-color: #efa1a1;
+  background: #fff0f0;
+}
+
+.server-info h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.status {
+  color: #596273;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.button {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.button-light {
+  background: white;
+  color: #172033;
+}
+
+.button-danger {
+  background: #b42318;
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .alert { align-items: flex-start; flex-direction: column; }
+}
